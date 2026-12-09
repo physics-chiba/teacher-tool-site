@@ -228,6 +228,7 @@ const BASE = "https://physics-chiba.github.io/teacher-tool-site/";
 
 /* ---------- 1) 更新履歴（新しいものを上に足す） ---------- */
 const UPDATES = [
+  { date:"2026-12-09", text:"「PDFから抽出ツール」と「PDF結合ツール」を追加しました。" },
   { date:"2026-08-20", text:"このページ（ツール一覧）を作りました。" },
   { date:"2026-08",    text:"「学校ホームページ 文章作成・校正ツール」を公開しました。" },
   { date:"2026-08",    text:"「顔ぼかしツール」を公開しました。" }
@@ -266,6 +267,37 @@ const TOOLS = [
       "Word / Excel 形式で書き出し"
     ],
     note:"写真は顔ぼかし・位置情報の削除をしてから使ってください"
+  },
+  {
+    t:"PDF結合ツール",
+    u:BASE + "pdf-in-merge.html",
+    lead:"連番のPDF（生徒の解答など）に、毎回同じPDF（問題・解説など）を並べて、1つのPDFにまとめます。",
+    icon:'<rect x="3.5" y="4" width="7" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+         '<rect x="13.5" y="4" width="7" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+         '<path d="M7 16.5v1.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1.5M12 19v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    points:[
+      "連番PDF 1つ＋固定（PDF・JPEG・PNG・HEIC）最大3つを組み合わせる",
+      "1枚の紙に1〜4マス（横・縦に2つ／3つ、2×2）で並べる",
+      "マスの境目をドラッグして、マスの大きさを変えられる",
+      "使う範囲を四角で囲んで、余白やヘッダーを落とせる",
+      "紙は A4・A3・B4、縦向き・横向きを選べる"
+    ],
+    note:"PDFは端末の中だけで処理されます"
+  },
+  {
+    t:"PDFから抽出ツール",
+    u:BASE + "pdf-extraction.html",
+    lead:"PDF・画像の決まった場所（最大4か所）を切り出し、白い紙の上に並べて1枚にまとめます。",
+    icon:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+         '<rect x="8" y="8" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.2 1.8"/>',
+    points:[
+      "PDF・JPEG・PNG・HEIC を読み込める",
+      "四角か円でドラッグして、抽出する範囲を選ぶ（最大4か所）",
+      "連番PDFなら、全ページの同じ場所をまとめて切り出す",
+      "切り出した部分は、紙の上で位置と大きさを変えられる",
+      "PDF・JPEG・PNG で書き出し（画像が複数なら ZIP にまとめる）"
+    ],
+    note:"PDF・画像は端末の中だけで処理されます"
   }
 ];
 
