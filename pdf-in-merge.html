@@ -78,7 +78,7 @@
   .bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;}
   .bar .spacer{flex:1;}
   .undogrp{display:flex; gap:4px; padding-right:10px; margin-right:2px; border-right:1px solid var(--line);}
-  .seg{display:flex; gap:0; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
+  .seg{display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--line); border-radius:8px; overflow:hidden;}
   .seg button{font:inherit; font-size:12px; padding:5px 10px; border:0; background:#fff; cursor:pointer;
     border-right:1px solid var(--line); color:var(--sub);}
   .seg button:last-child{border-right:0;}
@@ -245,6 +245,8 @@
         <button data-l="2x1">縦に2つ</button>
         <button data-l="1x3">横に3つ</button>
         <button data-l="3x1">縦に3つ</button>
+        <button data-l="L2R1" title="左に上下2つ、右に1つ">左2・右1</button>
+        <button data-l="L1R2" title="左に1つ、右に上下2つ">左1・右2</button>
         <button data-l="2x2" class="on">4マス（2×2）</button>
       </div>
       <div class="spacer"></div>
@@ -359,7 +361,8 @@
   <h4>2. レイアウトを作る</h4>
   <ul>
     <li>最初に、出来上がりの<b>紙の大きさ（A4／A3／B4）と向き（縦向き／横向き）</b>を選びます。配置図も同じ形になります。</li>
-    <li>マスの数を <b>1マス／横に2つ／縦に2つ／横に3つ／縦に3つ／4マス（2×2）</b> から選びます。
+    <li>マスの数を <b>1マス／横に2つ／縦に2つ／横に3つ／縦に3つ／左2・右1／左1・右2／4マス（2×2）</b> から選びます。<br>
+      「左2・右1」は左に上下2つ・右に大きく1つ、「左1・右2」はその逆です（3つのPDFを並べるとき向け）。
       PDFが2つなら「横に2つ」「縦に2つ」のどちらでも並べられます。</li>
     <li>上のPDFのサムネイルを<b>マスにドラッグ</b>すると割り当てられます（マスの「割り当て」から選んでも同じです）。</li>
     <li><b>使う範囲を決める</b>… マスをクリックすると、下に<b>そのページの全体</b>が表示され、いま使う範囲が<b>青い破線</b>で示されます。
@@ -370,7 +373,8 @@
     <li>囲んだ範囲は、そのマスの<b>全ページに同じように</b>使われます。</li>
     <li>配置図では、紙をドラッグして位置の微調整ができます。拡大縮小は下の「選んでいるマスの設定」のスライダーで行います。</li>
     <li><b>マスの境目（青い線が出るところ）をドラッグ</b>すると、列の幅・行の高さを変えられます。
-      例）2×2 で左上を大きくすると、ほかのマスは長方形になります。境目をダブルクリックすると、大きさがそろいます。</li>
+      例）2×2 で左上を大きくすると、ほかのマスは長方形になります。境目をダブルクリックすると、大きさがそろいます。<br>
+      「左2・右1」「左1・右2」では、たての境目で左右の幅、2つに分かれた側の横の境目で上下の高さを変えられます。</li>
     <li>操作を間違えたら <kbd>Ctrl</kbd>+<kbd>Z</kbd>（Macは <kbd>⌘</kbd>+<kbd>Z</kbd>）、
       やり直しは <kbd>Ctrl</kbd>+<kbd>Y</kbd>。左上のボタンでも同じです。</li>
     <li>外側の余白・マスの間隔・枠線の太さも変えられます。</li>
@@ -565,7 +569,10 @@ const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 
 const PAPER = {A4:[210,297], A3:[297,420], B4:[257,364]};
-const LAY = {"1x1":{r:1,c:1}, "1x2":{r:1,c:2}, "2x1":{r:2,c:1}, "1x3":{r:1,c:3}, "3x1":{r:3,c:1}, "2x2":{r:2,c:2}};
+const LAY = {"1x1":{r:1,c:1}, "1x2":{r:1,c:2}, "2x1":{r:2,c:1}, "1x3":{r:1,c:3}, "3x1":{r:3,c:1}, "2x2":{r:2,c:2},
+  // 左2・右1／左1・右2：列は2つ。split の列だけ上下2つに分かれる（行の高さ rowFr はその列だけに効く）
+  "L2R1":{r:2,c:2,n:3,split:0}, "L1R2":{r:2,c:2,n:3,split:1}};
+for(const k in LAY) if(LAY[k].n == null) LAY[k].n = LAY[k].r * LAY[k].c;
 const MAX_SRC = 4;
 
 function newCell(){ return {src:null, scale:1, ox:0, oy:0, crop:{x:0,y:0,w:1,h:1}}; }
@@ -652,7 +659,7 @@ function applySnap(s){
   st.layout = o.layout; st.cells = o.cells; st.margin = o.margin;
   st.gap = o.gap; st.border = o.border; st.borderColor = o.borderColor;
   st.colFr = o.colFr || null; st.rowFr = o.rowFr || null;
-  if(st.sel >= LAY[st.layout].r * LAY[st.layout].c) st.sel = -1;
+  if(st.sel >= LAY[st.layout].n) st.sel = -1;
   syncControls(); renderAll();
 }
 function updateHistBtns(){
@@ -770,7 +777,7 @@ async function addFiles(list){
 
 /* 新しく読み込んだPDFは、空いているマスへ自動で入れる */
 function autoAssign(src){
-  const n = LAY[st.layout].r * LAY[st.layout].c;
+  const n = LAY[st.layout].n;
   const limit = Math.max(n, Math.min(4, st.srcs.length));
   for(let i = 0; i < limit; i++){
     if(!st.cells[i].src){ st.cells[i] = Object.assign(newCell(), {src:src.id}); return; }
@@ -783,7 +790,7 @@ function autoLayout(){
 
 function seqSrc(){ return st.srcs.find(s => s.role === "seq") || null; }
 function srcById(id){ return st.srcs.find(s => s.id === id) || null; }
-function activeCount(){ return LAY[st.layout].r * LAY[st.layout].c; }
+function activeCount(){ return LAY[st.layout].n; }
 
 /* --------------------------------------------------------------------------
    1. PDF貼り付けエリアの描画
@@ -967,6 +974,16 @@ function gridRects(W, H){
   for(let c = 1; c < L.c; c++) xs.push(xs[c-1] + availW * cf[c-1] + g);
   for(let r = 1; r < L.r; r++) ys.push(ys[r-1] + availH * rf[r-1] + g);
   const out = [];
+  if(L.split != null){
+    // 番号順：左2・右1 → 上左, 下左, 右 ／ 左1・右2 → 左, 上右, 下右
+    for(let c = 0; c < 2; c++){
+      const w = Math.max(1, availW * cf[c]);
+      if(c === L.split){
+        for(let r = 0; r < 2; r++) out.push({x:xs[c], y:ys[r], w, h:Math.max(1, availH * rf[r])});
+      }else out.push({x:xs[c], y:m, w, h:Math.max(1, H - m*2)});
+    }
+    return out;
+  }
   for(let r = 0; r < L.r; r++)
     for(let c = 0; c < L.c; c++)
       out.push({x:xs[c], y:ys[r], w:Math.max(1, availW * cf[c]), h:Math.max(1, availH * rf[r])});
@@ -1115,6 +1132,15 @@ function buildStage(){
 /* ---- マスの境目のつまみ ---- */
 function dividerPos(w, h){
   const rects = gridRects(w, h), L = LAY[st.layout], out = [];
+  if(L.split != null){
+    const sp = L.split === 0 ? [rects[0], rects[1]] : [rects[1], rects[2]];
+    const lc = L.split === 0 ? rects[0] : rects[0], rc = L.split === 0 ? rects[2] : rects[1];
+    const top = Math.min(sp[0].y, rects[L.split === 0 ? 2 : 0].y);
+    const bottom = Math.max(sp[1].y + sp[1].h, rects[L.split === 0 ? 2 : 0].y + rects[L.split === 0 ? 2 : 0].h);
+    out.push({dir:"v", k:0, mid:(lc.x + lc.w + rc.x) / 2, from:top, to:bottom});
+    out.push({dir:"h", k:0, mid:(sp[0].y + sp[0].h + sp[1].y) / 2, from:sp[0].x, to:sp[0].x + sp[0].w});
+    return out;
+  }
   const top = rects[0].y, bottom = rects[rects.length - 1].y + rects[rects.length - 1].h;
   const left = rects[0].x, right = rects[L.c - 1].x + rects[L.c - 1].w;
   for(let c = 1; c < L.c; c++){
@@ -1170,7 +1196,12 @@ function attachDivider(el, dir, k){
     const W = stage.clientWidth, H = stage.clientHeight;
     const rects = gridRects(W, H);
     // 動かせる長さ（マスの合計）
-    const avail = dir === "v" ? rects.slice(0, n).reduce((a, r) => a + r.w, 0)
+    let avail;
+    if(L().split != null){
+      const sp = L().split === 0 ? [rects[0], rects[1]] : [rects[1], rects[2]];
+      const other = rects[L().split === 0 ? 2 : 0];
+      avail = dir === "v" ? sp[0].w + other.w : sp[0].h + sp[1].h;
+    }else avail = dir === "v" ? rects.slice(0, n).reduce((a, r) => a + r.w, 0)
                               : rects.filter((_, i) => i % L().c === 0).reduce((a, r) => a + r.h, 0);
     drag = {start: dir === "v" ? e.clientX : e.clientY, fr: fracs(key, n).slice(), avail, pushed: false};
     el.classList.add("drag");
@@ -1542,7 +1573,9 @@ function syncCellOpts(){
 }
 function cellLabel(i){
   const L = LAY[st.layout];
-  if(L.r * L.c === 1) return "1つめ";
+  if(L.n === 1) return "1つめ";
+  if(L.split === 0) return ["左上", "左下", "右"][i];
+  if(L.split === 1) return ["左", "右上", "右下"][i];
   const r = Math.floor(i / L.c) + 1, c = i % L.c + 1;
   if(L.r === 1) return "左から" + c + "つめ";
   if(L.c === 1) return "上から" + r + "つめ";
