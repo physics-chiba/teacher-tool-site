@@ -226,6 +226,7 @@ const BASE = "https://physics-chiba.github.io/teacher-tool-site/";
 
 /* ---------- 1) 更新履歴（新しいものを上に足す） ---------- */
 const UPDATES = [
+  { date:"2026-12-14", text:"「PDF 個人情報の除去ツール」を追加しました。" },
   { date:"2026-12-09", text:"「PDFから抽出ツール」と「PDF結合ツール」を追加しました。" },
   { date:"2026-08-20", text:"このページ（ツール一覧）を作りました。" },
   { date:"2026-08",    text:"「学校ホームページ 文章作成・校正ツール」を公開しました。" },
@@ -339,6 +340,32 @@ const TOOLS = [
       // 連番（重なった紙の気配）
       '<path d="M296 30 v104 a6 6 0 0 1 -6 6 h-92" fill="none" stroke="#b9d2e8" stroke-width="2"/>' +
       '<path d="M304 40 v100 a6 6 0 0 1 -6 6 h-92" fill="none" stroke="#d5e2ef" stroke-width="2"/>'
+  },
+  {
+    t:"PDF 個人情報の除去ツール",
+    u:BASE + "remove-name.html",
+    lead:"作文や答案のPDFから、氏名などを白く塗りつぶして消します。どのページが誰のものかの対応表も作れます。",
+    art:
+      // 元の答案（氏名欄あり）
+      '<rect x="30" y="14" width="98" height="132" rx="6" fill="#fff" stroke="#b9d2e8" stroke-width="2"/>' +
+      '<rect x="40" y="24" width="78" height="20" rx="3" fill="#fdf1dd" stroke="#f2b453" stroke-width="1.4"/>' +
+      '<text x="45" y="38" font-size="10" fill="#8a6a2e">氏名</text>' +
+      '<path d="M70 36 q5 -8 10 0 t10 0 t10 0 t8 -2" fill="none" stroke="#e46b5c" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="40" y="56" width="76" height="4" rx="2" fill="#c3dcf1"/><rect x="40" y="66" width="70" height="4" rx="2" fill="#c3dcf1"/>' +
+      '<rect x="40" y="76" width="76" height="4" rx="2" fill="#c3dcf1"/><rect x="40" y="86" width="62" height="4" rx="2" fill="#c3dcf1"/>' +
+      '<rect x="40" y="96" width="72" height="4" rx="2" fill="#c3dcf1"/><rect x="40" y="106" width="66" height="4" rx="2" fill="#c3dcf1"/>' +
+      // 矢印
+      '<path d="M140 80 h34 m-8 -8 l8 8 -8 8" fill="none" stroke="#2f6ea8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      // 白く塗った答案
+      '<g class="pop"><rect x="188" y="14" width="98" height="132" rx="6" fill="#fff" stroke="#2f6ea8" stroke-width="2.4"/>' +
+      '<rect x="198" y="24" width="78" height="20" rx="3" fill="#fff" stroke="#2f6ea8" stroke-width="1.6" stroke-dasharray="5 3"/>' +
+      '<text x="203" y="38" font-size="10" fill="#8a6a2e">氏名</text>' +
+      // 消しゴム
+      '<g transform="rotate(-30 252 30)"><rect x="236" y="22" width="34" height="16" rx="3" fill="#f2a65a"/><rect x="236" y="22" width="12" height="16" rx="3" fill="#fff" stroke="#f2a65a" stroke-width="1.6"/></g>' +
+      '<rect x="198" y="56" width="76" height="4" rx="2" fill="#c3dcf1"/><rect x="198" y="66" width="70" height="4" rx="2" fill="#c3dcf1"/>' +
+      '<rect x="198" y="76" width="76" height="4" rx="2" fill="#c3dcf1"/><rect x="198" y="86" width="62" height="4" rx="2" fill="#c3dcf1"/>' +
+      '<rect x="198" y="96" width="72" height="4" rx="2" fill="#c3dcf1"/><rect x="198" y="106" width="66" height="4" rx="2" fill="#c3dcf1"/>' +
+      '<circle cx="268" cy="128" r="10" fill="#2f6ea8"/><path d="M263 128 l4 4 7 -8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>'
   }
 ];
 

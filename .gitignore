@@ -1,0 +1,38 @@
+# GitHub に上げないもの
+# 作業途中のファイル・テストで書き出したもの
+Claude outputs/
+
+# いちばん上の階層に置いた答案・写真・書き出した対応表などが上がらないように（ツール本体は .html と .mjs だけ）
+/*.pdf
+/*.jpg
+/*.jpeg
+/*.png
+/*.heic
+/*.heif
+/*.xlsx
+/*.docx
+/*.zip
+
+# _docs/ は文書だけにする
+_docs/*.pdf
+_docs/*.jpg
+_docs/*.jpeg
+_docs/*.png
+_docs/*.heic
+_docs/*.heif
+_docs/*.xlsx
+_docs/*.docx
+_docs/*.zip
+
+# 本物の生徒の写真・答案・名簿をうっかり置いてしまったときの保険（テストは見本のファイルで行う）
+_src/*/test/private/
+
+# ビルドやテストで自動的にできるもの
+node_modules/
+test-results/
+*.log
+
+# Windows・Mac が勝手に作るファイル
+Thumbs.db
+desktop.ini
+.DS_Store
